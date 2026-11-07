@@ -2,6 +2,7 @@
 using EduCore.Domain.Notifications;
 using EduCore.Domain.Payments;
 using EduCore.Domain.Roles;
+using EduCore.Domain.Students;
 using EduCore.Domain.Transactions;
 using EduCore.Domain.Users.Events;
 using EduCore.Domain.Wallets;
@@ -72,8 +73,5 @@ namespace EduCore.Domain.Users
             RaiseDomainEvent(new UserUpdatedPasswordDomainEvent(Id, FullName, Email, PhoneNumber));
 
         }
-
-
-
     }
 }

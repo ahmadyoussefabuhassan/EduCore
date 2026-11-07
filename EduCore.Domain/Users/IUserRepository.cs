@@ -2,7 +2,7 @@
 
 namespace EduCore.Domain.Users
 {
-    public interface IUserRepository : IRepository<User>
+    public interface IUserRepository : IRepository<User> 
     {
         Task<User?> GetByEmailAsync(Email email, CancellationToken cancellationToken);
 

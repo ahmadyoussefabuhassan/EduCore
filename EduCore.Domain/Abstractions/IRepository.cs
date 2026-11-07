@@ -9,6 +9,5 @@
         Task AddAsync(TEntity entity, CancellationToken cancellationToken = default);
         Task UpdateAsync(TEntity entity, CancellationToken cancellationToken = default);
         Task DeleteAsync(Guid Id, CancellationToken cancellationToken = default);
-        void Delete(Guid Id);
     }
 }

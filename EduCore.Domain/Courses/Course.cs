@@ -5,6 +5,7 @@ using EduCore.Domain.Enrollments;
 using EduCore.Domain.Instructors;
 using EduCore.Domain.Sessions;
 using EduCore.Domain.Shared;
+using EduCore.Domain.Users;
 
 namespace EduCore.Domain.Courses
 {
@@ -32,7 +33,7 @@ namespace EduCore.Domain.Courses
         public Guid CategoryId { get; private set; }
         public Guid InstructorId { get; private set; }
         public Category Category { get; private set; } = null!;
-        public Instructor Instructor { get; private set; } = null!;
+        public User Instructor { get; private set; } = null!;
         public ICollection<Enrollment> Enrollments { get; private set; } = new List<Enrollment>();
         public ICollection<Session> Sessions { get; private set; } = new List<Session>();
         public static Course Create(CourseName name, Description description, TotalHours totalHours, MaximumStudents maximumStudents, Money price, DateRange? dateRange, Guid categoryId, Guid instructorId)

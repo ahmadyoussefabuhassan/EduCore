@@ -49,7 +49,6 @@ namespace EduCore.Application.SuperAdmin.Commands.UpdateSuperAdmin
                 new Address(request.Address),
                 new ImageUrl(image)
             );
-            await _userRepository.UpdateAsync(user, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success(user.Id);
         }

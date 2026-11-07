@@ -22,7 +22,6 @@ namespace EduCore.Application.Courses.Commands.UpdateDateRangeCourse
                 return Result.Failure<Guid>(CourseErrors.NotFound);
             var dete = DateRange.Create(request.StartDate, request.EndDate);
             course.UpdateDateRange(dete);
-            await _courseRepository.UpdateAsync(course, cancellationToken);
             await _unitOfWork.SaveChangesAsync();
             return Result.Success(course.Id);
         }

@@ -22,7 +22,6 @@ namespace EduCore.Application.Students.Commands.ActivateStudent
             if(student is null)
                 return Result.Failure<bool>(StudentErrors.NotFound);
             student.ActiveStudent();
-            await _studentRepository.UpdateAsync(student, cancellationToken);
             await _unitOfWork.SaveChangesAsync();
             return Result.Success(true);
         }

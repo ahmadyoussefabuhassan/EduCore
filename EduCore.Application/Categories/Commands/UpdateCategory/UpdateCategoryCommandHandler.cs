@@ -23,7 +23,6 @@ namespace EduCore.Application.Categories.Commands.UpdateCategory
             if (await _categoryRepository.IsNameUniqueAsync(new CategoryName(request.Name), cancellationToken))
                 return Result.Failure<Guid>(CategoryErrors.AlreadyExists);
             category.UpdateCategoryName(new CategoryName(request.Name));
-            await _categoryRepository.UpdateAsync(category , cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success(category.Id);
         }

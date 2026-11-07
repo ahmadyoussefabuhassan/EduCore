@@ -34,8 +34,8 @@ namespace EduCore.Application.Instructors.Commands.DeleteInstructor
             var user = await _userRepository.GetByIdAsync(instructor.Id, cancellationToken);
             if(user is null)
                 return Result.Failure(UserErrors.NotFound);
-            await _instructorRepository.DeleteAsync(instructor, cancellationToken);
-            await _userRepository.DeleteAsync(user, cancellationToken);
+            await _instructorRepository.DeleteAsync(instructor.Id, cancellationToken);
+            await _userRepository.DeleteAsync(user.Id, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
               if(user.ImageUrl?.Value is not null)
                 _fileService.DeleteImage(user.ImageUrl.Value);

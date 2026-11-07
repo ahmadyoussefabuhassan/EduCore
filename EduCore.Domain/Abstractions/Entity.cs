@@ -37,5 +37,7 @@
         }
         public static bool operator !=(Entity? left, Entity? right)
             => !(left == right);
+        private DateTime CreatedAt { get ; set; }
+        private DateTime UpdatedAt { get ; set; }
     }
 }

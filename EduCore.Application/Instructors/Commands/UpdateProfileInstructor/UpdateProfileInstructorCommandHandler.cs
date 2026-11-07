@@ -56,9 +56,7 @@ namespace EduCore.Application.Instructors.Commands.UpdateProfileInstructor
                 new Address(request.Address),
                 new ImageUrl(image)
             );
-            await _userRepository.UpdateAsync(user, cancellationToken);
             instructor.UpdateInstructor(new Specialization(request.Specialization));
-            await _instructorRepository.UpdateAsync(instructor, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success(instructor.Id);
         }

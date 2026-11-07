@@ -32,7 +32,6 @@ namespace EduCore.Application.Users.ChangePassword
             user.UpdatePasswords(
                 new PasswordHash(newpasswordhash)
             );
-            await _userRepository.UpdateAsync(user , cancellationToken);
             await _unitOfWork.SaveChangesAsync();
             return Result.Success();
         }

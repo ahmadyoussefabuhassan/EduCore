@@ -32,7 +32,6 @@ namespace EduCore.Application.Courses.Commands.UpdateDetailsCourse
                 new MaximumStudents(request.MaximumStudents),
                 category.Id
             );
-            await _courseRepository.UpdateAsync(course , cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success(course.Id);
 

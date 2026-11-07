@@ -60,7 +60,6 @@ namespace EduCore.Application.Students.Commands.UpdateProfileStudent
                 new Address(request.Address),
                 new ImageUrl(image)
             );
-            await _userRepository.UpdateAsync(user, cancellationToken);
             await _unitOfWork.SaveChangesAsync();
             return Result.Success(student.Id);
         }

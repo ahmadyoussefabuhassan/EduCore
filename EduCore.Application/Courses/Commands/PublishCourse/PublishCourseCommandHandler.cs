@@ -21,7 +21,6 @@ namespace EduCore.Application.Courses.Commands.PublishCourse
             if (course is null)
                 return Result.Failure<Guid>(CourseErrors.NotFound);
             course.Publish();
-            await _courseRepository.UpdateAsync(course, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success(course.Id);
         }

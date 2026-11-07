@@ -23,7 +23,6 @@ namespace EduCore.Application.Courses.Commands.UpdatePriceCourse
                 return Result.Failure<Guid>(CourseErrors.NotFound);
             var currency = Currency.FromCode(request.Currency);
             course.UpdatePrice(new Money(request.Amount, currency));
-            await _courseRepository.UpdateAsync(course, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Success(course.Id);
         }
