@@ -1,56 +1,40 @@
 # EduCore — Education Platform Backend Core
 
-![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)
-![Architecture](https://img.shields.io/badge/Architecture-Layered%20Clean%20Separation-0EA5E9)
-![CQRS](https://img.shields.io/badge/Pattern-CQRS%20%2B%20MediatR-8B5CF6)
+EduCore is a .NET 8 solution containing three class-library projects: Domain, Application and Infrastructure. It is a reusable backend core for education workflows; it does not currently contain an ASP.NET Core API host project in the solution.
 
-EduCore is a .NET 8 backend-core solution organized into Domain, Application, and Infrastructure class-library projects. The Application project contains use cases for education-platform workflows, while Infrastructure provides persistence and supporting services.
+## Responsibilities
+- **Domain:** entities, domain abstractions, errors, results, repositories and business concepts.
+- **Application:** commands, queries, handlers, validators and use cases for administrators, super administrators, instructors, students, categories, courses, attendance, enrollments, sessions, certificates, payments, wallets and password recovery.
+- **Infrastructure:** implementations for persistence and external integrations such as JWT, OTP, refresh tokens, caching, email and password hashing.
 
-> Repository scope: the current solution contains the Domain, Application, and Infrastructure projects. No runnable API host project appears in the solution's top-level project list, so this README describes the backend core rather than claiming a ready-to-run web API.
-
-## Architecture
-- **EduCore.Domain:** domain entities and core business concepts.
-- **EduCore.Application:** commands, queries, handlers, validators, and service abstractions.
-- **EduCore.Infrastructure:** implementation of persistence, authentication, caching, email, and other external-service integrations.
-
-## Implemented Workflow Areas
-The Application source tree includes use cases for:
-- Administrators, instructors, and students, including registration, login, profile management, and student activation.
-- Categories and course management, including add, update, publish, activate, cancel, and complete workflows.
-- Enrollments, attendance, sessions, certificates, payments, and wallets.
-- Password recovery and reset-code verification.
-- Shared command/query abstractions, validation and logging behaviors, pagination helpers, and domain-event-oriented folders.
-
-## Technology Stack
-- .NET 8 and C#
-- MediatR 12
-- FluentValidation
-- Entity Framework Core 8 and SQL Server provider
-- Redis via StackExchange.Redis
-- BCrypt.Net-Next
+## Technology
+- .NET 8, C#
+- MediatR and FluentValidation
+- Entity Framework Core and SQL Server
+- Redis (StackExchange.Redis)
 - MailKit / MimeKit
-- JWT token libraries
+- JWT and BCrypt.Net-Next
 
 ## Build
-1. Install the .NET 8 SDK.
-2. Clone the repository:
+### Requirements
+- .NET 8 SDK
+- Visual Studio 2022 or .NET CLI
+
+### Steps
+1. Clone:
    ```bash
    git clone https://github.com/ahmadyoussefabuhassan/EduCore.git
    cd EduCore
    ```
-3. Restore packages:
+2. Restore and build:
    ```bash
    dotnet restore EduCore.sln
-   ```
-4. Build the solution:
-   ```bash
    dotnet build EduCore.sln
    ```
 
-## Configuration and Security
-- Configure database, JWT, email, and Redis settings only in local development configuration or environment variables.
-- Never commit production connection strings, signing keys, email credentials, or passwords.
-- Add an API host or presentation layer if you intend to expose these application use cases over HTTP.
+## Running the project
+This repository contains class libraries only, not a runnable web host or executable. After building, reference the Application and Infrastructure projects from an API or worker host, register their dependency injection modules, and supply the required database, JWT, Redis and email configuration.
 
 ---
-Author: Ahmad Youssef Abu Hassan.
+
+Maintainer: Ahmad Youssef Abu Hassan.
